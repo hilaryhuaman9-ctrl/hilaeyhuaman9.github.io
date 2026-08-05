@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños, Pepe! 🎉✨</title>
+
+  <!-- Librería externa para Confeti multicolor -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #5c9ead;
+      --secondary: #a0c4ff;
+      --accent: #3a86ff;
+      --bg: #eef5fc;
+      --card-bg: #ffffff;
+      --text: #1d2d44;
+      --soft-blue: #c0fdff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka', cursive, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(#b9d6f2 15%, transparent 16%), radial-gradient(#e0e1dd 15%, transparent 16%);
+      background-size: 60px 60px;
+      background-position: 0 0, 30px 30px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .top-notice {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px dashed var(--secondary);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: var(--card-bg);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(58, 134, 255, 0.15);
+      border: 4px solid var(--secondary);
+      text-align: center;
+      position: relative;
+    }
+
+    /* Módulos */
+    .section {
+      display: none;
+      animation: fadeIn 0.6s ease-in-out forwards;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #4ea8de, #3a86ff);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+      transition: all 0.2s ease;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(58, 134, 255, 0.5);
+    }
+
+    /* CARTMAN SECTION */
+    .cartman-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .cartman-img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.1));
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 20px;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      max-width: 85%;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CAKE 2D SECTION */
+    .cake-container {
+      position: relative;
+      height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin: 30px 0;
+    }
+
+    .cake-2d {
+      width: 220px;
+      height: 140px;
+      background: #ff9aa2;
+      border-radius: 15px 15px 0 0;
+      position: relative;
+      border: 4px solid #e05780;
+      box-shadow: inset 0 15px 0 #ffe5ec, inset 0 35px 0 #ffb7b2;
+    }
+
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 25px;
+      background: #ffffff;
+      border-radius: 10px 10px 15px 15px;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+    }
+
+    .candles-holder {
+      position: absolute;
+      top: -35px;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .candle {
+      width: 12px;
+      height: 35px;
+      background: repeating-linear-gradient(45deg, #a0c4ff, #a0c4ff 5px, #ffffff 5px, #ffffff 10px);
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .flame {
+      width: 12px;
+      height: 18px;
+      background: #ffb703;
+      border-radius: 50% 50% 20% 20%;
+      position: absolute;
+      top: -18px;
+      left: 0;
+      animation: flicker 0.3s infinite alternate;
+      box-shadow: 0 0 10px #ffe600, 0 0 20px #ffb703;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .fire-overlay {
+      position: absolute;
+      top: -70px;
+      width: 100%;
+      font-size: 3.5rem;
+      display: none;
+      animation: shake 0.2s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      50% { transform: translate(-2px, -1px) rotate(-2deg); }
+      100% { transform: translate(1px, 2px) rotate(1deg); }
+    }
+
+    /* GAMES SECTION */
+    .game-area {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #f0f8ff;
+      border: 3px dashed var(--secondary);
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+      touch-action: none;
+      user-select: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: space-around;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #1d2d44;
+    }
+
+    .candle-game-item {
+      font-size: 2.8rem;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.05s linear;
+    }
+
+    .player-dodge {
+      position: absolute;
+      font-size: 2.5rem;
+      pointer-events: none;
+      z-index: 10;
+      transform: translate(-50%, -50%);
+    }
+
+    .falling-balloon {
+      position: absolute;
+      font-size: 1.8rem;
+      pointer-events: none;
+    }
+
+    .box-choice {
+      font-size: 3.2rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .box-choice:hover {
+      transform: scale(1.2);
+    }
+
+    /* GIFT ESCAPE SECTION */
+    .gift-stage {
+      position: relative;
+      height: 300px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .gift-box {
+      font-size: 5rem;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.15s ease-out;
+      user-select: none;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+    }
+
+    .toast-msg {
+      background: var(--accent);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      z-index: 20;
+    }
+
+    /* CALENDARIO OCTUBRE */
+    .calendar-card {
+      background: #ffffff;
+      border: 3px solid var(--secondary);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      margin: 15px 0;
+    }
+
+    .calendar-header {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .day-name {
+      font-weight: bold;
+      font-size: 0.85rem;
+      color: #6c757d;
+    }
+
+    .day-num {
+      padding: 10px 0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: #f8f9fa;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    /* Estilo para los días durante el recorrido animado */
+    .day-num.highlight-step {
+      background: #a0c4ff;
+      color: white;
+      font-weight: bold;
+      transform: scale(1.1);
+    }
+
+    /* Estilo especial para el día 9 final (Viernes) */
+    .day-num.special-day {
+      background: #3a86ff !important;
+      color: white !important;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transform: scale(1.15);
+      box-shadow: 0 0 15px rgba(58, 134, 255, 0.6);
+      animation: pulseDay 1.2s infinite alternate;
+    }
+
+    @keyframes pulseDay {
+      0% { transform: scale(1.1); box-shadow: 0 0 10px rgba(58, 134, 255, 0.5); }
+      100% { transform: scale(1.25); box-shadow: 0 0 20px rgba(58, 134, 255, 0.9); }
+    }
+
+    /* Emoji de Abuelita flotante sobre el día 9 */
+    .special-day::after {
+      content: '👵';
+      position: absolute;
+      top: -16px;
+      right: -8px;
+      font-size: 1.3rem;
+      animation: bounce 1.5s infinite;
+    }
+
+    /* BOTÓN TRAVIESO CARTA */
+    .calendar-footer {
+      position: relative;
+      min-height: 120px;
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #btn-to-letter {
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* LETTER MODAL */
+    .letter-box {
+      background: #f4f9ff;
+      border: 2px dashed #a0c4ff;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: left;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #1d2d44;
+      max-height: 380px;
+      overflow-y: auto;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+    }
+
+    .letter-box p {
+      margin-bottom: 12px;
+    }
+
+    .pd-text {
+      font-style: italic;
+      color: #0077b6;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENSAJE AL INICIO ABSOLUTO -->
+  <div class="top-notice">
+    💡 (Si no se puede abrir, ábrelo en un PC)
+  </div>
+
+  <div class="container">
+
+    <!-- PASO 1: CARTMAN BIENVENIDA -->
+    <div id="step-cartman" class="section active">
+      <h1>¡Feliz Cumpleaños, Pepe! 🎉✨</h1>
+
+      <div class="cartman-box">
+        <svg class="cartman-img" viewBox="0 0 200 200">
+          <circle cx="100" cy="110" r="70" fill="#ee3124"/>
+          <circle cx="100" cy="100" r="55" fill="#ffe0bd"/>
+          <path d="M 45 90 Q 100 30 155 90" fill="#00a896" stroke="#f4a261" stroke-width="8"/>
+          <circle cx="100" cy="40" r="12" fill="#f4a261"/>
+          <ellipse cx="80" cy="95" rx="12" ry="16" fill="white"/>
+          <ellipse cx="120" cy="95" rx="12" ry="16" fill="white"/>
+          <circle cx="84" cy="95" r="4" fill="black"/>
+          <circle cx="116" cy="95" r="4" fill="black"/>
+          <path d="M 85 125 Q 100 135 115 125" fill="none" stroke="black" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <div class="speech-bubble">
+          <span id="cartman-text">Cargando saludo de Cartman...</span>
+        </div>
+      </div>
+      <button class="btn" onclick="nextSection('step-cake')">¡Ver la Torta! 🎂</button>
+    </div>
+
+    <!-- PASO 2: TORTA ROSA Y BROMA DE VELITAS -->
+    <div id="step-cake" class="section">
+      <h2>¡Hora de apagar las velitas! 🕯️</h2>
+      <p id="cake-instruction">Toca el botón para encender las velas de tu cumple...</p>
+      
+      <div class="cake-container">
+        <div class="fire-overlay" id="fire-overlay">🔥👵🔥👴🔥</div>
+        <div class="cake-2d">
+          <div class="icing"></div>
+          <div class="candles-holder" id="candles-holder">
+            <!-- Velas dinámicas -->
+          </div>
+        </div>
+      </div>
+
+      <div id="cake-joke-text" style="display: none; font-weight: bold; color: var(--accent); margin: 15px 0;">
+        ¡Auxilio se incendia todo! 🔥😂<br>
+        Mejor ponemos tres velitas porque son muchos años, estás cocha 20, ¿no? 👵✨
+      </div>
+
+      <button class="btn" id="btn-cake" onclick="handleCandles()">Encender Velitas 🕯️</button>
+    </div>
+
+    <!-- PASO 3: JUEGOS -->
+    <div id="step-games" class="section">
+      <h2 id="game-title">Cargando juego...</h2>
+      <p id="game-desc">...</p>
+
+      <div class="game-stats">
+        <div>Progreso: <span id="game-score" style="color: var(--accent);">0</span> / <span id="game-target">5</span></div>
+        <div>Tiempo: <span id="game-timer" style="color: #0077b6;">10</span>s</div>
+      </div>
+
+      <div class="game-area" id="game-area">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+
+    <!-- PASO 4: REGALO TRAVIESO -->
+    <div id="step-gift" class="section">
+      <h2>¡Ganaste tu regalo! 🎁✨</h2>
+      <p>Toca la caja para abrirla...</p>
+      
+      <div class="gift-stage" id="gift-stage">
+        <div class="toast-msg" id="gift-toast">¡Inténtalo otra vez! 😜</div>
+        <div class="gift-box" id="gift-box" onclick="tryOpenGift()">🎁</div>
+      </div>
+    </div>
+
+    <!-- PASO 5: CALENDARIO OCTUBRE -->
+    <div id="step-calendar" class="section">
+      <h2>Un día muy especial... 📅✨</h2>
+      <p>Buscando la fecha especial en Octubre...</p>
+      
+      <div class="calendar-card">
+        <div class="calendar-header">🗓️ Octubre</div>
+        <div class="calendar-grid">
+          <div class="day-name">Dom</div>
+          <div class="day-name">Lun</div>
+          <div class="day-name">Mar</div>
+          <div class="day-name">Mié</div>
+          <div class="day-name">Jue</div>
+          <div class="day-name">Vie</div>
+          <div class="day-name">Sáb</div>
+
+          <!-- Días previos vacíos (1 de Octubre cae Jueves) -->
+          <div class="day-num" style="opacity: 0.3;">27</div>
+          <div class="day-num" style="opacity: 0.3;">28</div>
+          <div class="day-num" style="opacity: 0.3;">29</div>
+          <div class="day-num" style="opacity: 0.3;">30</div>
+          
+          <!-- Días de Octubre -->
+          <div class="day-num" id="cal-1">1</div> <!-- JUEVES 1 -->
+          <div class="day-num" id="cal-2">2</div> <!-- VIERNES 2 -->
+          <div class="day-num" id="cal-3">3</div> <!-- SÁBADO 3 -->
+          <div class="day-num" id="cal-4">4</div> <!-- DOMINGO 4 -->
+          <div class="day-num" id="cal-5">5</div> <!-- LUNES 5 -->
+          <div class="day-num" id="cal-6">6</div> <!-- MARTES 6 -->
+          <div class="day-num" id="cal-7">7</div> <!-- MIÉRCOLES 7 -->
+          <div class="day-num" id="cal-8">8</div> <!-- JUEVES 8 -->
+          <div class="day-num" id="cal-9">9</div> <!-- VIERNES 9 -->
+          <div class="day-num">10</div>
+          <div class="day-num">11</div>
+          <div class="day-num">12</div>
+          <div class="day-num">13</div>
+          <div class="day-num">14</div>
+          <div class="day-num">15</div>
+          <div class="day-num">16</div>
+          <div class="day-num">17</div>
+          <div class="day-num">18</div>
+          <div class="day-num">19</div>
+          <div class="day-num">20</div>
+          <div class="day-num">21</div>
+          <div class="day-num">22</div>
+          <div class="day-num">23</div>
+          <div class="day-num">24</div>
+          <div class="day-num">25</div>
+          <div class="day-num">26</div>
+          <div class="day-num">27</div>
+          <div class="day-num">28</div>
+          <div class="day-num">29</div>
+          <div class="day-num">30</div>
+          <div class="day-num">31</div>
+        </div>
+      </div>
+
+      <div class="calendar-footer">
+        <div class="toast-msg" id="letter-toast" style="top: -15px;"></div>
+        <button class="btn" id="btn-to-letter" style="display: none;" onclick="tryOpenLetter()">Leer mi carta 💌</button>
+      </div>
+    </div>
+
+    <!-- PASO 6: CARTA FINAL -->
+    <div id="step-letter" class="section">
+      <h2>¡Para ti, Pepe! 💙</h2>
+      <div class="letter-box">
+        <p>¡Feliz cumple, Pepe 🎉✨</p>
+        <p>Tal vez no nos conozcamos hace años, pero en este tiempo te me has vuelto alguien súper importante para mí. De verdad te considero una de las personas más cercanas y especiales en mi vida.</p>
+        <p>Eres divertida, aveces tienes unas ocurrencias que te salen de la nada, tienes una forma de ser increíble y eso es lo que te hace ser tan tú, x eso y x más cosas te aprecio mucho (quizá tú ni me consideres ya tu amiga pipipi 🥲, pero para mí sí lo eres y ni modo pss 💅)</p>
+        <p>Sé que tienes a otras personas a las que tal vez quieras más o tengas más confianza, y lo entiendo, pero de verdad quiero que sepas que yo siempre voy a estar para ti. Para lo que necesites, en las buenas y en las malas, aquí me tienes (tal vez no sirva de mucha ayuda pero créeme que haré mi mejor esfuerzo 🙂‍↔️)</p>
+        <p>Por cierto, ¡ya estás cocha! 19 o 20, no?</p>
+        <p>A decir verdad, quería hacerte algo como una manualidad bonita, pero la verdad no me salió... (me estrese, sorry no es lo mío) Tal vez esto no sea la gran cosa, pero al menos esto sí me salió y es algo que hice y escribí...</p>
+        <p>Ya se siente la nostalgia porque seguro este es nuestro último año viéndonos seguido en el colegio, pero espero que nuestra amistad no se quede ahí, sino que dure para siempre. Me alegra un montón haberte conocido y haber compartido tantas cosas contigo en este tiempo.</p>
+        <p>Espero que hayas disfrutado mucho tu día, y que sea un año increíble para ti. ¡Te quiero muchísimo! 💙🎂🥳</p>
+        <p class="pd-text">Pd : espero que te haya gustado Y no olvides el “JEONG”🤍</p>
+      </div>
+      <button class="btn" onclick="location.reload()">Recomenzar 🔄</button>
+    </div>
+
+  </div>
+
+  <script>
+    // --- EFECTO DE CONFETI MULTICOLOR ---
+    function launchConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      }
+    }
+
+    // --- NAVEGACIÓN ---
+    function nextSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if(id === 'step-games') startLevel(1);
+      if(id === 'step-calendar') animateCalendar();
+      if(id === 'step-letter') launchConfetti();
+    }
+
+    // --- ANIMACIÓN DEL CALENDARIO (DEL 1 AL 8 Y SE DETIENE EN EL 9 DE OCTUBRE) ---
+    function animateCalendar() {
+      let currentDay = 1;
+      const btnLetter = document.getElementById('btn-to-letter');
+      btnLetter.style.display = 'none';
+      btnLetter.style.transform = 'translate(0px, 0px)';
+      letterAttempts = 0;
+
+      // Limpiar clases previas
+      for (let i = 1; i <= 9; i++) {
+        const el = document.getElementById(`cal-${i}`);
+        if(el) {
+          el.classList.remove('highlight-step', 'special-day');
+        }
+      }
+
+      const interval = setInterval(() => {
+        // Quitar resaltado previo
+        if (currentDay > 1) {
+          const prevEl = document.getElementById(`cal-${currentDay - 1}`);
+          if (prevEl) prevEl.classList.remove('highlight-step');
+        }
+
+        const currEl = document.getElementById(`cal-${currentDay}`);
+
+        if (currentDay < 9) {
+          if (currEl) currEl.classList.add('highlight-step');
+          currentDay++;
+        } else {
+          // Llegamos al día 9 (Viernes)
+          clearInterval(interval);
+          if (currEl) currEl.classList.add('special-day');
+          launchConfetti(); // Confeti al detenerse en el 9
+          setTimeout(() => {
+            btnLetter.style.display = 'inline-block';
+          }, 600);
+        }
+      }, 300);
+    }
+
+    // --- BOTÓN TRAVIESO DE LA CARTA ---
+    let letterAttempts = 0;
+    const letterToastMessages = [
+      "Uy, muy lento 😜",
+      "¿Quieres leerlo? Puess más rápido! 🏃💨",
+      "¡Último intento, casi lo tienes!⚡"
+    ];
+
+    function tryOpenLetter() {
+      letterAttempts++;
+      const btn = document.getElementById('btn-to-letter');
+      const toast = document.getElementById('letter-toast');
+
+      if (letterAttempts < 4) {
+        // Coordenadas para mover el botón lejos de forma aleatoria
+        const offsets = [
+          { x: -140, y: -40 },
+          { x: 140, y: 30 },
+          { x: -120, y: 50 }
+        ];
+        
+        const pos = offsets[letterAttempts - 1];
+        btn.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+
+        toast.innerText = letterToastMessages[letterAttempts - 1];
+        toast.style.display = 'block';
+      } else {
+        // Intento 4: Se queda quieto y abre la carta
+        btn.style.transform = `translate(0px, 0px)`;
+        toast.style.display = 'none';
+        nextSection('step-letter');
+      }
+    }
+
+    // --- PASO 1: CARTMAN ---
+    const cartmanPhrases = [
+      "¡Respeten mi autoridad! Y feliz cumpleaños Pepe... 🎩",
+      "¡Oigan! ¿Otra vez es tu cumpleaños? Ya estás cocha 20, ¿no? 👵",
+      "No estoy gordo, ¡estoy lleno de cariño para desearte feliz cumple! 🍕",
+      "¡Feliz cumpleaños Pepe! Que la pases súper genial hoy 🎉"
+    ];
+    let cartmanIdx = 0;
+    const cartmanTextEl = document.getElementById('cartman-text');
+
+    function cycleCartman() {
+      cartmanTextEl.innerText = cartmanPhrases[cartmanIdx];
+      cartmanIdx = (cartmanIdx + 1) % cartmanPhrases.length;
+    }
+    cycleCartman();
+    setInterval(cycleCartman, 4500);
+
+    // --- PASO 2: TORTA Y VELITAS ---
+    let cakeState = 0;
+    const candlesHolder = document.getElementById('candles-holder');
+    
+    function renderCandles(count) {
+      candlesHolder.innerHTML = '';
+      for(let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'candle';
+        c.innerHTML = '<div class="flame"></div>';
+        candlesHolder.appendChild(c);
+      }
+    }
+    renderCandles(3);
+
+    function handleCandles() {
+      const btn = document.getElementById('btn-cake');
+      if (cakeState === 0) {
+        renderCandles(20);
+        document.getElementById('fire-overlay').style.display = 'block';
+        document.getElementById('cake-joke-text').style.display = 'block';
+        btn.innerText = 'Apagar el incendio 🧯';
+        cakeState = 1;
+      } else if (cakeState === 1) {
+        renderCandles(3);
+        document.getElementById('fire-overlay').style.display = 'none';
+        document.getElementById('cake-instruction').innerText = '¡Mucho mejor con 3 velitas!';
+        btn.innerText = 'Superar los Retos 🎮';
+        cakeState = 2;
+      } else {
+        nextSection('step-games');
+      }
+    }
+
+    // --- MENSAJES BURLESCOS SI PIERDE (EDAD / COCHA) ---
+    const failMessages = [
+      "¡Se acabó el tiempo! 😱 La vejez ya te está quitando los reflejos 👵😜",
+      "¡Perdiste! Ya estás cocha 20 y los dedos no te responden a tiempo 👵✨",
+      "¡Ups! La artritis no te dejó hacer clic a tiempo 👵💨 ¡Inténtalo de nuevo!",
+      "¡Tiempo fuera! ¿Acaso ya necesitas lentes de abuelita? 👓👵"
+    ];
+
+    let currentLvl = 1;
+    let timerInterval = null;
+    let gameLoopInterval = null;
+    let timeLeft = 0;
+    let score = 0;
+
+    const gameArea = document.getElementById('game-area');
+    const titleEl = document.getElementById('game-title');
+    const descEl = document.getElementById('game-desc');
+    const scoreEl = document.getElementById('game-score');
+    const targetEl = document.getElementById('game-target');
+    const timerEl = document.getElementById('game-timer');
+
+    function failGame() {
+      clearInterval(timerInterval);
+      clearInterval(gameLoopInterval);
+      const randomFail = failMessages[Math.floor(Math.random() * failMessages.length)];
+      alert(randomFail);
+      startLevel(currentLvl);
+    }
+
+    function winLevel() {
+      clearInterval(timerInterval);
+      clearInterval(gameLoopInterval);
+      if(currentLvl < 3) {
+        alert(`¡Nivel ${currentLvl} completado! 🎉 Pasemos al siguiente...`);
+        startLevel(currentLvl + 1);
+      } else {
+        launchConfetti(); 
+        setTimeout(() => {
+          nextSection('step-gift');
+        }, 500);
+      }
+    }
+
+    function startTimer(seconds) {
+      clearInterval(timerInterval);
+      timeLeft = seconds;
+      timerEl.innerText = timeLeft;
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerEl.innerText = timeLeft;
+        if (timeLeft <= 0) failGame();
+      }, 1000);
+    }
+
+    function startLevel(lvl) {
+      currentLvl = lvl;
+      gameArea.innerHTML = '';
+      clearInterval(gameLoopInterval);
+      gameArea.onpointermove = null;
+      score = 0;
+
+      if(lvl === 1) setupLevel1();
+      else if(lvl === 2) setupLevel2();
+      else if(lvl === 3) setupLevel3();
+    }
+
+    // NIVEL 1: VELAS EN 10 SEC
+    function setupLevel1() {
+      titleEl.innerText = "Nivel 1: Apaga las 5 Velitas 🕯️";
+      descEl.innerText = "¡Apaga las velitas antes de los 10 segundos! Se mueven súper veloz ⚡";
+      targetEl.innerText = "5";
+      scoreEl.innerText = "0";
+      startTimer(10);
+
+      let items = [];
+      for(let i = 0; i < 5; i++) {
+        const item = document.createElement('div');
+        item.className = 'candle-game-item';
+        item.innerText = '🕯️';
+        
+        let x = Math.random() * (gameArea.clientWidth - 60);
+        let y = Math.random() * (gameArea.clientHeight - 60);
+        let vx = (Math.random() - 0.5) * 8.0;
+        let vy = (Math.random() - 0.5) * 8.0;
+
+        item.style.left = x + 'px';
+        item.style.top = y + 'px';
+
+        item.onclick = function() {
+          if(item.innerText === '🕯️') {
+            item.innerText = '💨';
+            score++;
+            scoreEl.innerText = score;
+            if(score >= 5) winLevel();
+          }
+        };
+
+        gameArea.appendChild(item);
+        items.push({ el: item, x, y, vx, vy });
+      }
+
+      gameLoopInterval = setInterval(() => {
+        items.forEach(it => {
+          if(it.el.innerText === '🕯️') {
+            it.x += it.vx;
+            it.y += it.vy;
+            if(it.x <= 0 || it.x >= gameArea.clientWidth - 50) it.vx *= -1;
+            if(it.y <= 0 || it.y >= gameArea.clientHeight - 50) it.vy *= -1;
+            it.el.style.left = it.x + 'px';
+            it.el.style.top = it.y + 'px';
+          }
+        });
+      }, 20);
+    }
+
+    // NIVEL 2: GLOBOS EN 12 SEC
+    function setupLevel2() {
+      titleEl.innerText = "Nivel 2: Esquiva los Globos 🎈";
+      descEl.innerText = "Mueve tu personaje y aguanta con vida durante 12 segundos.";
+      targetEl.innerText = "12s";
+      scoreEl.innerText = "0";
+      
+      const player = document.createElement('div');
+      player.className = 'player-dodge';
+      player.innerText = '👧';
+      gameArea.appendChild(player);
+
+      let px = gameArea.clientWidth / 2;
+      let py = gameArea.clientHeight - 50;
+      player.style.left = px + 'px';
+      player.style.top = py + 'px';
+
+      gameArea.onpointermove = (e) => {
+        const rect = gameArea.getBoundingClientRect();
+        px = e.clientX - rect.left;
+        py = e.clientY - rect.top;
+        player.style.left = px + 'px';
+        player.style.top = py + 'px';
+      };
+
+      let balloons = [];
+      let surviveTime = 0;
+
+      startTimer(12);
+
+      gameLoopInterval = setInterval(() => {
+        surviveTime += 0.1;
+        scoreEl.innerText = Math.floor(surviveTime);
+        if(surviveTime >= 12) {
+          winLevel();
+          return;
+        }
+
+        if(Math.random() < 0.42) {
+          const b = document.createElement('div');
+          b.className = 'falling-balloon';
+          b.innerText = '🎈';
+          let bx = Math.random() * (gameArea.clientWidth - 40);
+          let by = -30;
+          let speed = 4.2 + Math.random() * 3.5;
+          b.style.left = bx + 'px';
+          b.style.top = by + 'px';
+          gameArea.appendChild(b);
+          balloons.push({ el: b, x: bx + 15, y: by + 15, speed });
+        }
+
+        for(let i = balloons.length - 1; i >= 0; i--) {
+          let b = balloons[i];
+          b.y += b.speed;
+          b.el.style.top = b.y + 'px';
+
+          let dx = b.x - px;
+          let dy = b.y - py;
+          let dist = Math.sqrt(dx * dx + dy * dy);
+
+          if(dist < 22) {
+            failGame();
+            return;
+          }
+
+          if(b.y > gameArea.clientHeight + 40) {
+            b.el.remove();
+            balloons.splice(i, 1);
+          }
+        }
+      }, 30);
+    }
+
+    // NIVEL 3: 8 CAJAS DE REGALO
+    function setupLevel3() {
+      titleEl.innerText = "Nivel 3: ¿Dónde está el Pastel? 🎂";
+      descEl.innerText = "¡Hay 8 cajas! Encuentra la torta antes de que se agote el tiempo.";
+      targetEl.innerText = "1";
+      scoreEl.innerText = "0";
+      startTimer(10);
+
+      const correctIndex = Math.floor(Math.random() * 8);
+
+      for(let i = 0; i < 8; i++) {
+        const box = document.createElement('div');
+        box.className = 'box-choice';
+        box.innerText = '📦';
+        box.onclick = function() {
+          if(i === correctIndex) {
+            box.innerText = '🎂';
+            score = 1;
+            scoreEl.innerText = "1";
+            setTimeout(winLevel, 300);
+          } else {
+            box.innerText = '❌';
+            box.style.opacity = '0.3';
+            box.style.pointerEvents = 'none';
+          }
+        };
+        gameArea.appendChild(box);
+      }
+    }
+
+    // --- PASO 4: REGALO TRAVIESO CON CONFETI ---
+    let giftAttempts = 0;
+    const giftBox = document.getElementById('gift-box');
+    const giftToast = document.getElementById('gift-toast');
+
+    const toastMessages = [
+      "¡Casi! Toca otra vez 😜",
+      "¡Un intento más! 🏃💨",
+      "¡Felicidades, atrapado! 🎉"
+    ];
+
+    function tryOpenGift() {
+      giftAttempts++;
+      if (giftAttempts < 3) {
+        const posX = (Math.random() - 0.5) * 220;
+        const posY = (Math.random() - 0.5) * 140;
+        giftBox.style.transform = `translate(${posX}px, ${posY}px) scale(1.1) rotate(${Math.random() * 30 - 15}deg)`;
+
+        giftToast.innerText = toastMessages[giftAttempts - 1];
+        giftToast.style.display = 'block';
+      } else {
+        giftBox.style.transform = `translate(0, 0) scale(1.3) rotate(0deg)`;
+        giftToast.innerText = toastMessages[2];
+        launchConfetti();
+        setTimeout(() => {
+          nextSection('step-calendar');
+        }, 500);
+      }
+    }
+  </script>
+</body>
+</html>
